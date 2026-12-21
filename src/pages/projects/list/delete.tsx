@@ -5,19 +5,11 @@ import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import * as d from "@/components/ui/dialog";
 
-export const DeleteButton = ({
-  deleteProject,
-}: {
-  deleteProject: () => void;
-}) => {
+export const DeleteButton = ({ deleteProject }: { deleteProject: () => void }) => {
   const [open, setOpen] = useState(false);
   return (
     <d.Dialog open={open} onOpenChange={setOpen}>
-      <Button
-        onClick={() => setOpen(true)}
-        type="button"
-        className="cursor-pointer"
-      >
+      <Button onClick={() => setOpen(true)} type="button" className="cursor-pointer">
         <Trash2 className="h-3 w-3" />
         Delete
       </Button>
@@ -28,11 +20,7 @@ export const DeleteButton = ({
         </d.DialogHeader>
         <d.DialogFooter>
           <ButtonGroup orientation="horizontal">
-            <Button
-              variant="outline"
-              onClick={() => setOpen(false)}
-              className="cursor-pointer"
-            >
+            <Button variant="outline" onClick={() => setOpen(false)} className="cursor-pointer">
               Cancel
             </Button>
             <Button

@@ -50,36 +50,20 @@ export const SocialFormGeneric = ({
       className="space-y-6 flex flex-col"
     >
       <d.DialogHeader>
-        <d.DialogTitle className="text-2xl font-bold tracking-tight">
-          {title}
-        </d.DialogTitle>
+        <d.DialogTitle className="text-2xl font-bold tracking-tight">{title}</d.DialogTitle>
         <d.DialogDescription>{description}</d.DialogDescription>
       </d.DialogHeader>
       <f.FieldGroup>
-        <FieldInput
-          label="socials"
-          name="name"
-          register={register}
-          error={errors.name}
-        />
-        <FieldInput
-          label="socials"
-          name="url"
-          register={register}
-          error={errors.url}
-        />
+        <FieldInput label="socials" name="name" register={register} error={errors.name} />
+        <FieldInput label="socials" name="url" register={register} error={errors.url} />
         <Controller
           control={control}
           name="type"
           render={({ field, fieldState }) => (
             <f.Field>
               <f.FieldContent>
-                <f.FieldLabel htmlFor="social-type-selector">
-                  Social Type
-                </f.FieldLabel>
-                <f.FieldDescription>
-                  Select the type of social from dropdown
-                </f.FieldDescription>
+                <f.FieldLabel htmlFor="social-type-selector">Social Type</f.FieldLabel>
+                <f.FieldDescription>Select the type of social from dropdown</f.FieldDescription>
                 <FieldErrorWrapper error={fieldState.error} />
               </f.FieldContent>
               <s.Select
@@ -87,17 +71,16 @@ export const SocialFormGeneric = ({
                 value={field.value}
                 onValueChange={field.onChange}
               >
-                <s.SelectTrigger
-                  id="social-type-placeholder"
-                  aria-invalid={fieldState.invalid}
-                >
+                <s.SelectTrigger id="social-type-placeholder" aria-invalid={fieldState.invalid}>
                   <s.SelectValue placeholder="Select a type" />
                 </s.SelectTrigger>
                 <s.SelectContent>
                   {socialOptions
                     .sort((a, b) => a.order - b.order)
                     .map(({ title, label }) => (
-                      <s.SelectItem value={title}>{label}</s.SelectItem>
+                      <s.SelectItem key={title + label} value={title}>
+                        {label}
+                      </s.SelectItem>
                     ))}
                 </s.SelectContent>
               </s.Select>

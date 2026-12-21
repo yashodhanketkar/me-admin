@@ -15,9 +15,7 @@ export const InputName = ({ register, errors }: InputNameProps) => {
       <FieldLabel htmlFor="skill-name">Name</FieldLabel>
       <Input id="skill-name" {...register("name")} />
       {errors.name && (
-        <FieldDescription className="text-red-500">
-          {errors.name.message}
-        </FieldDescription>
+        <FieldDescription className="text-red-500">{errors.name.message}</FieldDescription>
       )}
     </Field>
   );

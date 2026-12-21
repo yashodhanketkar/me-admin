@@ -14,9 +14,7 @@ export const RecentProjects = ({ projects }: RecentsProps) => {
         <c.CardTitle>Recent Projects</c.CardTitle>
       </c.CardHeader>
       <c.CardContent>
-        <p className="text-base text-muted-foreground">
-          Latest ongoing project entries.
-        </p>
+        <p className="text-base text-muted-foreground">Latest ongoing project entries.</p>
         <ul className="mt-2">
           {projects
             .filter((p) => !p.end)
@@ -24,11 +22,7 @@ export const RecentProjects = ({ projects }: RecentsProps) => {
             .slice(0, 2)
             .map((p) => (
               <li key={p.id} className="text-muted-foreground">
-                <Link
-                  to={p.source}
-                  target="_blank"
-                  rel="noreferrer nofollow noopener"
-                >
+                <Link to={p.source} target="_blank" rel="noreferrer nofollow noopener">
                   {p.name + " ... "}
                   <span className="italic">({p.source})</span>
                 </Link>

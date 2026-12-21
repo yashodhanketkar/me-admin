@@ -16,9 +16,7 @@ export const FeatureButton = ({
       className="cursor-pointer"
       title={featured ? "Remove from featured" : "Add to featured"}
     >
-      <Star
-        className={`h-3 w-3 ${featured && "fill-[#FFB900] text-[#FFB900]"}`}
-      />
+      <Star className={`h-3 w-3 ${featured && "fill-[#FFB900] text-[#FFB900]"}`} />
       {featured ? "Remove from featured" : "Add to featured"}
     </Button>
   );

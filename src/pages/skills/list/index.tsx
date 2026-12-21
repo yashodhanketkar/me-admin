@@ -23,12 +23,7 @@ export const SkillsList = () => {
       render={
         <div className="space-y-4 mb-4">
           {dict.map(({ category, name }) => (
-            <SkillCard
-              key={category}
-              category={category}
-              name={name}
-              data={data}
-            />
+            <SkillCard key={category} category={category} name={name} data={data} />
           ))}
         </div>
       }

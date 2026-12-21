@@ -52,15 +52,9 @@ export const SkillsForm = () => {
     <d.Dialog open={open} onOpenChange={setOpen}>
       <NewButton title="Add Skill" setOpen={setOpen} />
       <d.DialogContent className="sm:max-w-[425px]">
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          onChange={() => setError("")}
-          className="space-y-6"
-        >
+        <form onSubmit={handleSubmit(onSubmit)} onChange={() => setError("")} className="space-y-6">
           <d.DialogHeader>
-            <d.DialogTitle className="text-2xl font-bold tracking-tight">
-              Skills
-            </d.DialogTitle>
+            <d.DialogTitle className="text-2xl font-bold tracking-tight">Skills</d.DialogTitle>
             <d.DialogDescription>Add your skills</d.DialogDescription>
           </d.DialogHeader>
           <FieldGroup className="space-y-4 py-2">

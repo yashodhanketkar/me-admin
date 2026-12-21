@@ -1,6 +1,6 @@
-export const Footer = () => {
-  const year = new Date().getFullYear();
+const year = new Date().getFullYear();
 
+export const Footer = () => {
   return (
     <footer className="mt-auto border-t bg-muted/20 px-6 py-4 text-muted-foreground">
       <div className="mx-auto max-w-7xl flex flex-col items-center justify-between gap-4 sm:flex-row">

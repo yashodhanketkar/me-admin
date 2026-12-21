@@ -94,9 +94,5 @@ const protectedRoutes = protectedRouteConfigs.map((config) => {
 });
 
 export const router = createRouter({
-  routeTree: rootRoute.addChildren([
-    homeRoute,
-    ...unProtectedRoute,
-    ...protectedRoutes,
-  ]),
+  routeTree: rootRoute.addChildren([homeRoute, ...unProtectedRoute, ...protectedRoutes]),
 });

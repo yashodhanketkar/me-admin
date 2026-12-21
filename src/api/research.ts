@@ -14,10 +14,7 @@ export const createPublication = async (payload: PublicationForm) => {
   return res.data;
 };
 
-export const updatePublication = async (
-  id: string,
-  payload: PublicationForm,
-) => {
+export const updatePublication = async (id: string, payload: PublicationForm) => {
   const res = await api.put(`/publication/${id}`, payload);
   return res.data;
 };

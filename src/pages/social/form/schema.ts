@@ -11,20 +11,14 @@ const YOUTUBErx =
 export const socialSchema = z
   .object({
     name: z.string().min(1, "Name is required"),
-    url: z
-      .string()
-      .min(1, "Url is required")
-      .pipe(z.url().min(1, "URL is Invalid")),
+    url: z.string().min(1, "Url is required").pipe(z.url().min(1, "URL is Invalid")),
     type: z.enum(["linkedin", "github", "home", "orcid", "web", "youtube"]),
   })
   .superRefine((val, ctx) => {
     validators[val.type]?.(val.url, ctx);
   });
 
-const validators: Record<
-  SocialType,
-  ((url: string, ctx: z.RefinementCtx) => void) | undefined
-> = {
+const validators: Record<SocialType, ((url: string, ctx: z.RefinementCtx) => void) | undefined> = {
   linkedin: (url, ctx) => {
     if (!LINKEDINrx.test(url)) {
       ctx.addIssue({

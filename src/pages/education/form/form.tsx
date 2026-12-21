@@ -48,18 +48,11 @@ export const EducationFormGeneric = ({
       className="space-y-6 max-h-[82vh]"
     >
       <d.DialogHeader>
-        <d.DialogTitle className="text-2xl font-bold tracking-tight">
-          {title}
-        </d.DialogTitle>
+        <d.DialogTitle className="text-2xl font-bold tracking-tight">{title}</d.DialogTitle>
         <d.DialogDescription>{description}</d.DialogDescription>
       </d.DialogHeader>
       <f.FieldGroup>
-        <FieldInput
-          label="educations"
-          name="degree"
-          register={register}
-          error={errors.degree}
-        />
+        <FieldInput label="educations" name="degree" register={register} error={errors.degree} />
         <FieldInput
           label="educations"
           name="unviersity"
@@ -73,18 +66,8 @@ export const EducationFormGeneric = ({
           register={register}
           error={errors.heading}
         />
-        <FieldInput
-          label="educations"
-          name="grades"
-          register={register}
-          error={errors.grades}
-        />
-        <FieldInput
-          label="educations"
-          name="end"
-          register={register}
-          error={errors.end}
-        />
+        <FieldInput label="educations" name="grades" register={register} error={errors.grades} />
+        <FieldInput label="educations" name="end" register={register} error={errors.end} />
       </f.FieldGroup>
       <d.DialogFooter className="mt-4">
         <ButtonGroup orientation="horizontal" className="gap-4">

@@ -3,11 +3,7 @@ import { useState } from "react";
 import type { SubmitHandler } from "react-hook-form";
 import { Controller, useForm } from "react-hook-form";
 
-import {
-  FieldErrorWrapper,
-  FieldInput,
-  LinksField,
-} from "@/components/inputfield";
+import { FieldErrorWrapper, FieldInput, LinksField } from "@/components/inputfield";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import * as d from "@/components/ui/dialog";
@@ -55,25 +51,13 @@ export const PublicationFormGeneric = ({
       className="space-y-6 max-h-[82vh] flex flex-col"
     >
       <d.DialogHeader>
-        <d.DialogTitle className="text-2xl font-bold tracking-tight">
-          {title}
-        </d.DialogTitle>
+        <d.DialogTitle className="text-2xl font-bold tracking-tight">{title}</d.DialogTitle>
         <d.DialogDescription>{description}</d.DialogDescription>
       </d.DialogHeader>
       <ScrollArea className="flex-1 min-h-0 pr-4">
         <f.FieldGroup>
-          <FieldInput
-            label="publication"
-            name="name"
-            register={register}
-            error={errors.name}
-          />
-          <LinksField
-            name="authors"
-            control={control}
-            register={register}
-            errors={errors}
-          />
+          <FieldInput label="publication" name="name" register={register} error={errors.name} />
+          <LinksField name="authors" control={control} register={register} errors={errors} />
           <FieldInput
             label="publication"
             name="description"
@@ -87,18 +71,8 @@ export const PublicationFormGeneric = ({
             register={register}
             error={errors.abstract}
           />
-          <FieldInput
-            label="publication"
-            name="date"
-            register={register}
-            error={errors.date}
-          />
-          <FieldInput
-            label="publication"
-            name="doi"
-            register={register}
-            error={errors.doi}
-          />
+          <FieldInput label="publication" name="date" register={register} error={errors.date} />
+          <FieldInput label="publication" name="doi" register={register} error={errors.doi} />
           <FieldInput
             label="publication"
             name="journal"
@@ -108,9 +82,7 @@ export const PublicationFormGeneric = ({
           <f.Field orientation="horizontal">
             <f.FieldContent>
               <f.FieldLabel htmlFor="project-featured">Featured</f.FieldLabel>
-              <f.FieldDescription>
-                Select if the publication is featured
-              </f.FieldDescription>
+              <f.FieldDescription>Select if the publication is featured</f.FieldDescription>
               <FieldErrorWrapper error={errors.featured} />
             </f.FieldContent>
             <Controller

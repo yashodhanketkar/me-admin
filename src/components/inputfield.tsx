@@ -54,11 +54,7 @@ export const FieldInput = <T extends FieldValues>({
 
 export const FieldErrorWrapper = ({ error }: { error?: FieldError }) => {
   if (!error) return null;
-  return (
-    <f.FieldDescription className="text-red-500">
-      {error.message}
-    </f.FieldDescription>
-  );
+  return <f.FieldDescription className="text-red-500">{error.message}</f.FieldDescription>;
 };
 
 export interface LinksFieldProps<T extends FieldValues> {
@@ -86,7 +82,7 @@ export const LinksField = <T extends FieldValues>({
       </f.FieldLabel>
       <div className="space-y-4">
         {fields.map((field, index) => {
-          const fieldError = get(errors, `${name}.${index}.value`);
+          const fieldError = (get(errors, `${name}.${index}.value`) as FieldError) ?? null;
           return (
             <div key={field.id}>
               <div className="flex gap-2">
@@ -99,11 +95,7 @@ export const LinksField = <T extends FieldValues>({
             </div>
           );
         })}
-        <Button
-          size="icon"
-          type="button"
-          onClick={() => append({ value: "" } as FieldValue<T>)}
-        >
+        <Button size="icon" type="button" onClick={() => append({ value: "" } as FieldValue<T>)}>
           <Plus />
         </Button>
       </div>

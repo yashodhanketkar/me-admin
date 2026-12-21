@@ -1,13 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
-import {
-  createSkill,
-  deleteSkill,
-  fetchSkills,
-  type SkillForm,
-  updateSkill,
-} from "@/api/skills";
+import { createSkill, deleteSkill, fetchSkills, type SkillForm, updateSkill } from "@/api/skills";
 
 export const useSkillsQuery = () => {
   const queryClient = useQueryClient();
@@ -28,8 +22,7 @@ export const useSkillsQuery = () => {
 
   const updateSkillMutation = useMutation({
     mutationKey: ["update"],
-    mutationFn: ({ id, payload }: { id: string; payload: SkillForm }) =>
-      updateSkill(id, payload),
+    mutationFn: ({ id, payload }: { id: string; payload: SkillForm }) => updateSkill(id, payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["skills"] });
       toast.success("Updated skills");

@@ -1,11 +1,7 @@
 import { useHotkeys, useHotkeySequence } from "@tanstack/react-hotkeys";
 import { useNavigate } from "@tanstack/react-router";
 
-export const HotkeysProvider = ({
-  children,
-}: {
-  children: React.ReactNode;
-}) => {
+export const HotkeysProvider = ({ children }: { children: React.ReactNode }) => {
   const navigate = useNavigate();
 
   const buttonClick = (id: string) => {

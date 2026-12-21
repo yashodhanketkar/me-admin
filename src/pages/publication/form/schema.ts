@@ -10,10 +10,7 @@ export const publicationSchema = z.object({
     .min(1, "date is required"),
   doi: z
     .string()
-    .regex(
-      /^https:\/\/doi\.org\/10\.\d{4,9}\/[-._;()/:A-Z0-9]+$/i,
-      "Invalid DOI URL",
-    )
+    .regex(/^https:\/\/doi\.org\/10\.\d{4,9}\/[-._;()/:A-Z0-9]+$/i, "Invalid DOI URL")
     .min(1, "doi is required"),
   journal: z.string().min(1, "journal is required"),
   featured: z.boolean().default(false),

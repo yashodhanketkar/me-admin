@@ -32,11 +32,7 @@ export const SocialCard = ({ social }: { social: Social }) => {
         </c.CardAction>
       </c.CardHeader>
       <c.CardContent className="text-lg text-muted-foreground">
-        <Link
-          to={social.url}
-          rel="noreferrer noopener nofollow"
-          target="_blank"
-        >
+        <Link to={social.url} rel="noreferrer noopener nofollow" target="_blank">
           {social.url}
         </Link>
       </c.CardContent>

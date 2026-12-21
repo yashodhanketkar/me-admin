@@ -56,12 +56,10 @@ export const SkillNameEdit = ({
     <Dialog open={open} onOpenChange={toggleOpen}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle className="tracking-tight text-xl">
-            Edit Skill
-          </DialogTitle>
+          <DialogTitle className="tracking-tight text-xl">Edit Skill</DialogTitle>
           <DialogDescription>
-            Rename <span className="font-bold text-foreground">{name}</span>.
-            This will update it across all projects.
+            Rename <span className="font-bold text-foreground">{name}</span>. This will update it
+            across all projects.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(handleEdit)} className="space-y-6 pt-4">
@@ -71,25 +69,15 @@ export const SkillNameEdit = ({
             </FieldLabel>
             <Input
               {...register("name")}
-              className={
-                errors.name
-                  ? "border-destructive focus-visible:ring-destructive"
-                  : ""
-              }
+              className={errors.name ? "border-destructive focus-visible:ring-destructive" : ""}
             />
             {errors.name && (
-              <p className="text-[12px] font-medium text-destructive">
-                {errors.name.message}
-              </p>
+              <p className="text-[12px] font-medium text-destructive">{errors.name.message}</p>
             )}
           </div>
           <DialogFooter>
             <div className="flex gap-2 justify-end w-full">
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() => toggleOpen(false)}
-              >
+              <Button type="button" variant="ghost" onClick={() => toggleOpen(false)}>
                 Cancel
               </Button>
               <Button type="submit">Save Changes</Button>

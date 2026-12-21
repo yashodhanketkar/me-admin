@@ -11,8 +11,7 @@ const LinkFactory = ({ page }: { page: NavPage }) => {
         to={page.path}
         className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
         activeProps={{
-          className:
-            "bg-muted font-bold border-l-2 border-primary rounded-l-none",
+          className: "bg-muted font-bold border-l-2 border-primary rounded-l-none",
         }}
       >
         <div className="text-sm font-medium leading-none">{page.name}</div>
