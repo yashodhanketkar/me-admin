@@ -11,13 +11,8 @@ import type { Publication } from "@/types";
 import { UpdatePublication } from "../form/update";
 import { DeleteButton } from "./delete";
 
-export const PublicationCard = ({
-  publication,
-}: {
-  publication: Publication;
-}) => {
-  const { deletePublicationMutation, updatePublicationMutation } =
-    usePublicationsQuery();
+export const PublicationCard = ({ publication }: { publication: Publication }) => {
+  const { deletePublicationMutation, updatePublicationMutation } = usePublicationsQuery();
 
   const toggleFeatured = () => {
     updatePublicationMutation.mutate({
@@ -35,9 +30,7 @@ export const PublicationCard = ({
     <c.Card className="group relative overflow-hidden transition-all duration-300 hover:ring-2 hover:ring-ring/20">
       <c.CardHeader className="pb-3">
         <div className="space-y-2">
-          <c.CardDescription>
-            {publication.authors.join(", ")}
-          </c.CardDescription>
+          <c.CardDescription>{publication.authors.join(", ")}</c.CardDescription>
         </div>
         <c.CardTitle>{publication.name}</c.CardTitle>
       </c.CardHeader>
@@ -61,10 +54,7 @@ export const PublicationCard = ({
         </div>
         <ButtonGroup>
           <UpdatePublication publication={publication} />
-          <FeatureButton
-            featured={publication.featured}
-            toggleFeatured={toggleFeatured}
-          />
+          <FeatureButton featured={publication.featured} toggleFeatured={toggleFeatured} />
           <DeleteButton deletePublication={deletePublication} />
         </ButtonGroup>
       </c.CardFooter>

@@ -49,19 +49,12 @@ export const ExperienceFormGeneric = ({
       className="space-y-6 max-h-[82vh] flex flex-col"
     >
       <d.DialogHeader>
-        <d.DialogTitle className="text-2xl font-bold tracking-tight">
-          {title}
-        </d.DialogTitle>
+        <d.DialogTitle className="text-2xl font-bold tracking-tight">{title}</d.DialogTitle>
         <d.DialogDescription>{description}</d.DialogDescription>
       </d.DialogHeader>
       <ScrollArea className="flex-1 min-h-0 pr-4">
         <f.FieldGroup>
-          <FieldInput
-            label="experience"
-            name="name"
-            register={register}
-            error={errors.name}
-          />
+          <FieldInput label="experience" name="name" register={register} error={errors.name} />
           <FieldInput
             label="experience"
             name="company"
@@ -75,18 +68,8 @@ export const ExperienceFormGeneric = ({
             register={register}
             error={errors.description}
           />
-          <FieldInput
-            label="experience"
-            name="start"
-            register={register}
-            error={errors.start}
-          />
-          <FieldInput
-            label="experience"
-            name="end"
-            register={register}
-            error={errors.end}
-          />
+          <FieldInput label="experience" name="start" register={register} error={errors.start} />
+          <FieldInput label="experience" name="end" register={register} error={errors.end} />
         </f.FieldGroup>
       </ScrollArea>
       <d.DialogFooter className="mt-4">

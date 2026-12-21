@@ -9,11 +9,7 @@ import type { Publication } from "@/types";
 import { PublicationFormGeneric } from "./form";
 import type { PublicationDTO } from "./types";
 
-export const UpdatePublication = ({
-  publication,
-}: {
-  publication: Publication;
-}) => {
+export const UpdatePublication = ({ publication }: { publication: Publication }) => {
   const [open, setOpen] = useState(false);
   const { updatePublicationMutation } = usePublicationsQuery();
 

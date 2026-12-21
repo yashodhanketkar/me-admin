@@ -4,10 +4,7 @@ const dateValidator = z.string().superRefine((val, ctx) => {
   if (val) {
     const result = z
       .string()
-      .regex(
-        /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec),\s\d{4}$/,
-        "Invalid date format",
-      )
+      .regex(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec),\s\d{4}$/, "Invalid date format")
       .safeParse(val);
 
     if (!result.success) {

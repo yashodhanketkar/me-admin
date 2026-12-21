@@ -27,12 +27,8 @@ export const EducationCard = ({ education }: { education: Education }) => {
       </c.CardHeader>
 
       <c.CardContent>
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          {education.heading}
-        </p>
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          {education.grades}
-        </p>
+        <p className="text-sm text-muted-foreground leading-relaxed">{education.heading}</p>
+        <p className="text-sm text-muted-foreground leading-relaxed">{education.grades}</p>
       </c.CardContent>
 
       <c.CardFooter className="flex items-center justify-between border-t bg-muted/20 px-6 py-3">

@@ -27,9 +27,7 @@ export const ExperienceCard = ({ experience }: { experience: Experience }) => {
       </c.CardHeader>
 
       <c.CardContent className="pb-4">
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          {experience.description}
-        </p>
+        <p className="text-sm text-muted-foreground leading-relaxed">{experience.description}</p>
       </c.CardContent>
 
       <c.CardFooter className="flex items-center justify-between border-t bg-muted/20 px-6 py-3">

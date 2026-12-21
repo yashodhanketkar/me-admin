@@ -55,9 +55,7 @@ const AuthFormGeneric = ({
                   <AiOutlineUser /> {submitLabel}
                 </Button>
               </f.Field>
-              {!!error && (
-                <p className="text-red-500 p-1 text-center">{error}</p>
-              )}
+              {!!error && <p className="text-red-500 p-1 text-center">{error}</p>}
             </f.FieldGroup>
             <f.FieldDescription className="text-center">
               {haveAccount ? (

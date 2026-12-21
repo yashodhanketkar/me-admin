@@ -31,7 +31,7 @@ const links: SearchLink[] = [
 
 export const SearchBox = () => {
   const [open, setOpen] = useState(false);
-  const inpuref = useRef<HTMLButtonElement>(null);
+  const inpuRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     window.document.getElementById("nav-search-input")?.blur();
@@ -39,11 +39,7 @@ export const SearchBox = () => {
 
   return (
     <d.Dialog open={open} onOpenChange={setOpen}>
-      <d.DialogTrigger
-        ref={inpuref}
-        id="nav-search-input"
-        className="outline-none"
-      >
+      <d.DialogTrigger ref={inpuRef} id="nav-search-input" className="outline-none">
         <i.InputGroup>
           <i.InputGroupText className="mr-8 ml-2">Search...</i.InputGroupText>
           <i.InputGroupAddon>
@@ -60,9 +56,7 @@ export const SearchBox = () => {
       <d.DialogContent>
         <d.DialogHeader>
           <d.DialogTitle>Quick navigation</d.DialogTitle>
-          <d.DialogDescription>
-            Search for a page or type a link
-          </d.DialogDescription>
+          <d.DialogDescription>Search for a page or type a link</d.DialogDescription>
         </d.DialogHeader>
         <c.Command>
           <c.CommandInput placeholder="Search for page..."></c.CommandInput>
@@ -70,11 +64,7 @@ export const SearchBox = () => {
             <c.CommandEmpty></c.CommandEmpty>
             <c.CommandGroup>
               {links.map((link) => (
-                <NavItmes
-                  key={link.name + link.path}
-                  link={link}
-                  setOpen={setOpen}
-                />
+                <NavItmes key={link.name + link.path} link={link} setOpen={setOpen} />
               ))}
             </c.CommandGroup>
           </c.CommandList>
@@ -84,13 +74,7 @@ export const SearchBox = () => {
   );
 };
 
-const NavItmes = ({
-  link,
-  setOpen,
-}: {
-  link: SearchLink;
-  setOpen: (open: boolean) => void;
-}) => {
+const NavItmes = ({ link, setOpen }: { link: SearchLink; setOpen: (open: boolean) => void }) => {
   const navigate = useNavigate();
   const handleClick = () => {
     navigate({

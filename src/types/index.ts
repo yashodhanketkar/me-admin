@@ -53,13 +53,7 @@ export type Publication = {
 export type PublicationDTO = Omit<Publication, "id">;
 
 // Social
-export type SocialType =
-  | "linkedin"
-  | "home"
-  | "github"
-  | "web"
-  | "orcid"
-  | "youtube";
+export type SocialType = "linkedin" | "home" | "github" | "web" | "orcid" | "youtube";
 
 export type Social = {
   id: string;

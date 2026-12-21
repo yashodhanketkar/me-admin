@@ -29,7 +29,7 @@ export const ProjectCard = ({ project }: { project: Project }) => {
   return (
     <c.Card
       className={` group relative overflow-hidden transition-all duration-300 hover:ring-2 hover:ring-ring/20 ${
-        project?.featured && " border-primary/50 bg-primary/[0.02] "
+        project?.featured && " border-primary/50 bg-primary/2"
       }`}
     >
       <c.CardHeader className="pb-3">
@@ -40,15 +40,13 @@ export const ProjectCard = ({ project }: { project: Project }) => {
       </c.CardHeader>
 
       <c.CardContent className="pb-4">
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          {project.description}
-        </p>
+        <p className="text-sm text-muted-foreground leading-relaxed">{project.description}</p>
 
         {project.links?.length > 0 && (
           <div className="flex flex-wrap gap-2 mt-4">
-            {project.links.map((link, i) => (
+            {project.links.map((link) => (
               <Button
-                key={i}
+                key={link}
                 variant="outline"
                 size="sm"
                 className="h-8 rounded-md text-xs font-medium"
@@ -80,10 +78,7 @@ export const ProjectCard = ({ project }: { project: Project }) => {
           </span>
         </div>
         <ButtonGroup>
-          <FeatureButton
-            featured={project.featured}
-            toggleFeatured={toggleFeatured}
-          />
+          <FeatureButton featured={project.featured} toggleFeatured={toggleFeatured} />
           <UpdateProject project={project} />
           <DeleteButton deleteProject={deleteProject} />
         </ButtonGroup>

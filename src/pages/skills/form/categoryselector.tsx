@@ -1,10 +1,6 @@
 import { ChevronsUpDown } from "lucide-react";
 import { useState } from "react";
-import {
-  type FieldErrors,
-  type UseFormRegister,
-  type UseFormSetValue,
-} from "react-hook-form";
+import { type FieldErrors, type UseFormRegister, type UseFormSetValue } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -16,11 +12,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import type { SkillDTO } from "@/types";
 
 import type { SkillDict } from "../common";
@@ -33,12 +25,7 @@ interface ISelectCategoryProps {
   setValue: UseFormSetValue<SkillDTO>;
 }
 
-export const SelectCategory = ({
-  dict,
-  errors,
-  setValue,
-  register,
-}: ISelectCategoryProps) => {
+export const SelectCategory = ({ dict, errors, setValue, register }: ISelectCategoryProps) => {
   const [open, setOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
 
@@ -47,11 +34,7 @@ export const SelectCategory = ({
       <FieldLabel>Category</FieldLabel>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger>
-          <Button
-            variant="outline"
-            role="combobox"
-            className="w-full justify-between"
-          >
+          <Button variant="outline" role="combobox" className="w-full justify-between">
             <input
               {...register("category")}
               className="bg-transparent outline-none w-full text-left"
@@ -62,10 +45,7 @@ export const SelectCategory = ({
         </PopoverTrigger>
         <PopoverContent className="w-full p-0">
           <Command>
-            <CommandInput
-              placeholder="Search category..."
-              onValueChange={setSearchValue}
-            />
+            <CommandInput placeholder="Search category..." onValueChange={setSearchValue} />
             <CommandList>
               <CommandEmpty className="p-2">
                 <Button
@@ -98,9 +78,7 @@ export const SelectCategory = ({
         </PopoverContent>
       </Popover>
       {errors.category && (
-        <FieldDescription className="text-red-500">
-          {errors.category.message}
-        </FieldDescription>
+        <FieldDescription className="text-red-500">{errors.category.message}</FieldDescription>
       )}
     </Field>
   );

@@ -11,11 +11,7 @@ export const AuthLinks = () => {
 
   if (matchRoute({ to: "/login" })) return <AuthLinkButton label="Register" />;
 
-  return hasToken ? (
-    <AuthLinkButton label="Logout" />
-  ) : (
-    <AuthLinkButton label="Login" />
-  );
+  return hasToken ? <AuthLinkButton label="Logout" /> : <AuthLinkButton label="Login" />;
 };
 
 const AuthLinkButton = ({ label }: { label: string }) => {

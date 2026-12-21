@@ -14,15 +14,9 @@ import type { Skill } from "@/types";
 
 import { SkillNameEdit } from "./editDialog";
 
-export const SkillButton = ({
-  item,
-  data,
-}: {
-  item: string;
-  data: Skill[];
-}) => {
+export const SkillButton = ({ item, data }: { item: string; data: Skill[] }) => {
   const { deleteSkillMutation } = useSkillsQuery();
-  const [open, toggleOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   const handleDelete = () => {
     const updatedItem = data.filter((it) => it.name === item)[0];
@@ -45,9 +39,7 @@ export const SkillButton = ({
             <ContextMenuLabel className="text-[10px] uppercase tracking-widest text-muted-foreground">
               SKill Options
             </ContextMenuLabel>
-            <ContextMenuItem onClick={() => toggleOpen(true)}>
-              Update Name
-            </ContextMenuItem>
+            <ContextMenuItem onClick={() => setOpen(true)}>Update Name</ContextMenuItem>
             <ContextMenuItem
               onClick={handleDelete}
               className="text-destructive focus:bg-destructive focus:text-white"
@@ -57,12 +49,7 @@ export const SkillButton = ({
           </ContextMenuGroup>
         </ContextMenuContent>
       </ContextMenu>
-      <SkillNameEdit
-        name={item}
-        skills={data}
-        open={open}
-        toggleOpen={toggleOpen}
-      />
+      <SkillNameEdit name={item} skills={data} open={open} toggleOpen={setOpen} />
     </>
   );
 };

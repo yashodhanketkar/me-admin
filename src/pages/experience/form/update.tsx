@@ -8,11 +8,7 @@ import type { Experience, ExperienceDTO } from "@/types";
 
 import { ExperienceFormGeneric } from "./form";
 
-export const UpdateExperience = ({
-  experience,
-}: {
-  experience: Experience;
-}) => {
+export const UpdateExperience = ({ experience }: { experience: Experience }) => {
   const [open, setOpen] = useState(false);
   const { updateExperienceMutation } = useExperiencesQuery();
 

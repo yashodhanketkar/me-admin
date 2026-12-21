@@ -28,8 +28,7 @@ export const useSocialsQuery = () => {
 
   const updateSocialMutation = useMutation({
     mutationKey: ["update"],
-    mutationFn: ({ id, payload }: { id: string; payload: SocialForm }) =>
-      updateSocial(id, payload),
+    mutationFn: ({ id, payload }: { id: string; payload: SocialForm }) => updateSocial(id, payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["socials"] });
       toast.success("Updated social");

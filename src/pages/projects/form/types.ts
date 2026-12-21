@@ -1,9 +1,4 @@
-import type {
-  Control,
-  FieldErrors,
-  FieldValues,
-  UseFormRegister,
-} from "react-hook-form";
+import type { Control, FieldErrors, FieldValues, UseFormRegister } from "react-hook-form";
 
 import type { ProjectDTO as RawDTO } from "@/types";
 
